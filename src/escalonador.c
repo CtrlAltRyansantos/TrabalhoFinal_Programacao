@@ -71,7 +71,19 @@ int e_consultar_prox_qtde_oper (Escalonador *escalonador){
     }
 }
 
-int e_consultar_prox_fila (Escalonador *escalonador);
+int e_consultar_prox_fila (Escalonador *escalonador){
+    int i;
+    if(escalonador == NULL){
+        return -1;
+    }
+    for(i = 0; i < 5; i++){
+        if(escalonador->filas[i]->tamanho){
+            return i +1; /* classe i + 1*/
+        }
+    }
+    return -1; /* nao tinha gente pra ser atendido */
+}
+
 int e_consultar_qtde_clientes (Escalonador *escalonador){ 
     int i, quantidade = 0;
     if(escalonador == NULL){
