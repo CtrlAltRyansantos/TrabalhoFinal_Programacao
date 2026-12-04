@@ -6,8 +6,11 @@
 Fila* f_inicializar (void){
     Fila *fila;
     fila = (Fila *)(malloc(sizeof(Fila)));
-    fila->head = NULL;
-    fila->tamanho = 0;
+    
+    if( fila != NULL){
+        fila->head = NULL;
+        fila->tamanho = 0;
+    }
 
     return fila;
 }
