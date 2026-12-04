@@ -5,6 +5,7 @@
 
 void e_inicializar (int caixas, int delta_t, int n_1, int n_2, int n_3, int n_4, int n_5) {
     int i;
+    Log *log;
     Escalonador *escalonador;
     escalonador = (Escalonador *)(malloc(sizeof(Escalonador)));
 
@@ -21,6 +22,14 @@ void e_inicializar (int caixas, int delta_t, int n_1, int n_2, int n_3, int n_4,
 
         escalonador->n_count = 0;
         escalonador->prox_classe = 0;
+        
+        escalonador->timer_caixa = (int*) malloc(caixas * sizeof(int));
+        for (i = 0; i < caixas; i++) {
+            escalonador->timer_caixa[i] = 0;
+        }
+
+        log_inicializar(&log);
+        escalonador->log = log;
 
         for(i = 0; i < 5; i++){
             escalonador->filas[i] = f_inicializar();  /* inicializa 5 filas onde a fila da 

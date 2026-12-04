@@ -2,6 +2,7 @@
 #define ESCALONADOR_H
 
 #include "fila_fifo.h"
+#include "logtree.h"
 
 typedef struct {
     int caixas;
@@ -9,6 +10,8 @@ typedef struct {
     int n[5];
     int n_count; /* contador para gerenciar disciplina de atendimento */
     int prox_classe; /* proxima classe a ser atendida */
+    int *timer_caixa; /* timer por caixa */
+    Log *log;
     Fila *filas[5];
 } Escalonador;
 
