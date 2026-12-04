@@ -6,6 +6,7 @@ typedef struct _log {
     int classe;
     int timer;
     int caixa;
+    int tempo;
     struct _log *esq;
     struct _log *dir;
 } Log;
