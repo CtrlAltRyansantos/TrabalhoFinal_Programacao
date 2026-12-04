@@ -3,20 +3,24 @@
 #include "escalonador.h"
 
 
-void e_inicializar (int caixas, int delta_t, int n_1, int n_2, int n_3, int n_4, int n_5){
+void e_inicializar (int caixas, int delta_t, int n_1, int n_2, int n_3, int n_4, int n_5) {
     int i;
     Escalonador *escalonador;
     escalonador = (Escalonador *)(malloc(sizeof(Escalonador)));
 
     if(escalonador != NULL){
-
-        escalonador->n_1 = n_1;
-        escalonador->n_2 = n_2;
-        escalonador->n_3 = n_3;
-        escalonador->n_4 = n_4;
-
+        
+        escalonador->n[0] = n_1;
+        escalonador->n[1] = n_2;
+        escalonador->n[2] = n_3;
+        escalonador->n[3] = n_4;
+        escalonador->n[4] = n_5;
+        
         escalonador->caixas = caixas;
         escalonador->delta_t = delta_t;
+
+        escalonador->n_count = 0;
+        escalonador->prox_classe = 0;
 
         for(i = 0; i < 5; i++){
             escalonador->filas[i] = f_inicializar();  /* inicializa 5 filas onde a fila da 
@@ -25,7 +29,7 @@ void e_inicializar (int caixas, int delta_t, int n_1, int n_2, int n_3, int n_4,
     }
 }
 
-int e_inserir_por_fila (Escalonador *escalonador, int classe, int num_conta, int qtde_operacoes){
+int e_inserir_por_fila (Escalonador *escalonador, int classe, int num_conta, int qtde_operacoes) {
 
     if(classe > 5 || classe < 1 || escalonador == NULL){
         return 1;
@@ -35,53 +39,61 @@ int e_inserir_por_fila (Escalonador *escalonador, int classe, int num_conta, int
 }
 
 
-int e_obter_prox_num_conta(Escalonador *escalonador){
-    int i;
-    if(escalonador == NULL){
+int e_obter_prox_num_conta(Escalonador *escalonador) {
+    int classe;
+    
+    if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
         return -1;
     }
-    for(i = 0; i < 5; i++){
-        if(escalonador->filas[i]->tamanho){
-            return f_obter_proxima_chave(escalonador->filas[i]);
-        }
+    
+    classe = e_consultar_prox_fila(escalonador);
+    
+    /* incrementa o contador */
+    escalonador->n_count++;
+    if (escalonador->n_count >= escalonador->n[classe]) {
+        escalonador->prox_classe = (classe + 1) % 5;
+        escalonador->n_count = 0;
     }
+    
+    return f_obter_proxima_chave(escalonador->filas[classe]);
 }
 
-int e_consultar_prox_num_conta (Escalonador *escalonador){
-    int i;
-    if(escalonador == NULL){
+int e_consultar_prox_num_conta (Escalonador *escalonador) {
+    int classe;
+
+    if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
         return -1;
     }
-    for(i = 0; i < 5; i++){
-        if(escalonador->filas[i]->tamanho){
-            return f_consultar_proxima_chave(escalonador->filas[i]);
-        }
-    }
+    
+    classe = e_consultar_prox_fila(escalonador);
+
+    return f_consultar_proxima_chave(escalonador->filas[classe]);
+    
 }
 
-int e_consultar_prox_qtde_oper (Escalonador *escalonador){
-    int i;
-    if(escalonador == NULL){
+int e_consultar_prox_qtde_oper (Escalonador *escalonador) {
+    int classe;
+    if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
         return -1;
     }
-    for(i = 0; i < 5; i++){
-        if(escalonador->filas[i]->tamanho){
-            return f_consultar_proximo_valor(escalonador->filas[i]);
-        }
-    }
+    
+    classe = e_consultar_prox_fila(escalonador);
+    
+    return f_consultar_proximo_valor(escalonador->filas[classe]);
 }
 
-int e_consultar_prox_fila (Escalonador *escalonador){
-    int i;
-    if(escalonador == NULL){
-        return -1;
+int e_consultar_prox_fila(Escalonador *escalonador) {
+    /* retorna a proxima fila/classe a ser atendida */
+    int classe = escalonador->prox_classe;
+
+    /* itera sobre as filas verificando se estao vazias */
+    while (escalonador->filas[classe]->tamanho == 0) {
+        classe = (classe + 1) % 5;
+        escalonador->prox_classe = classe;
+        escalonador->n_count = 0;
     }
-    for(i = 0; i < 5; i++){
-        if(escalonador->filas[i]->tamanho){
-            return i +1; /* classe i + 1*/
-        }
-    }
-    return -1; /* nao tinha gente pra ser atendido */
+
+    return classe;
 }
 
 int e_consultar_qtde_clientes (Escalonador *escalonador){ 

@@ -3,14 +3,12 @@
 
 #include "fila_fifo.h"
 
-typedef struct _escalonador{
+typedef struct {
     int caixas;
     int delta_t;
-    int n_1;
-    int n_2;
-    int n_3;
-    int n_4;
-    int n_5;
+    int n[5];
+    int n_count; /* contador para gerenciar disciplina de atendimento */
+    int prox_classe; /* proxima classe a ser atendida */
     Fila *filas[5];
 } Escalonador;
 
