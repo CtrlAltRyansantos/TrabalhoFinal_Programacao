@@ -315,7 +315,7 @@ void e_rodar (Escalonador *escalonador, char *nome_arq_in, char *nome_arq_out) {
 
 
     /* imprimindo estatisticas finais */
-    char_count = fprintf(output, "Tempo total de atendimento: %d minutos.", T);
+    char_count = fprintf(output, "Tempo total de atendimento: %d minutos.\n", T);
     if (char_count < 0) {
         perror("ERRO AO ESCREVER ARQUIVO");
         return;
