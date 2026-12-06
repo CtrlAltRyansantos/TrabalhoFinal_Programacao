@@ -9,18 +9,14 @@ Fila* f_inicializar (void){
     
     if( fila != NULL){
         fila->head = NULL;
+        fila->tail = NULL;
         fila->tamanho = 0;
     }
 
     return fila;
 }
 
-/* void f_inicializar(Fila **f) {
-    *f = (Fila *) malloc(sizeof(Fila));
 
-    (*f)->head = NULL;
-    (*f)->tamanho = 0;
-} */
 
 No_Fila* cria_no(int chave, int valor){
     No_Fila *no;
@@ -31,10 +27,18 @@ No_Fila* cria_no(int chave, int valor){
         no->valor = valor;
         no->proximo = NULL;
     }
-    else{
-        return cria_no(chave, valor);
-    }
     return no;
+}
+
+
+int checa_unicidade(No_Fila *no, int key) { 
+    if (no == NULL) {
+        return 1; /* chegou ao final sem encontrar a chave */
+    }
+    if (no->chave == key) {
+        return 0;  
+    }
+    return checa_unicidade(no->proximo, key); /* continua verificando recursivamente */
 }
 
 
@@ -46,7 +50,7 @@ int f_inserir (Fila *fila, int chave, int valor){
         return 0;
     }
 
-    if(checa_unicidade(fila->head, chave)){
+    if(!checa_unicidade(fila->head, chave)){
         return 0;
     }
 
@@ -71,6 +75,7 @@ int f_obter_proxima_chave (Fila *fila){
         return -1;
     }
 
+    aux = fila->head;
     chave = f_consultar_proxima_chave(fila);
     fila->head = aux->proximo;
 
@@ -141,14 +146,4 @@ int f_consultar_valor_por_posicao (Fila *fila, int posicao){
         atual = atual->proximo;
     }
     return atual->valor;
-}
-
-int checa_unicidade(No_Fila *no, int key) { 
-    if (no == NULL) {
-        return 1; /* chegou ao final sem encontrar a chave */
-    }
-    if (no->chave == key) {
-        return 0;  
-    }
-    return checa_unicidade(no->proximo, key); /* continua verificando recursivamente */
 }
