@@ -79,11 +79,6 @@ int log_obter_soma_por_classe(Log *l, int classe) {
     return ((l->classe == classe) ? l->timer : 0)
          + log_obter_soma_por_classe(l->esq, classe) 
          + log_obter_soma_por_classe(l->dir, classe);
-
-    if (l->classe == classe){
-        soma += l->timer;
-    }
-    return soma;
 }
 
 int log_obter_contagem_por_classe(Log *l, int classe) {
@@ -94,9 +89,4 @@ int log_obter_contagem_por_classe(Log *l, int classe) {
     return (l->classe == classe)
          + log_obter_contagem_por_classe(l->esq, classe)
          + log_obter_contagem_por_classe(l->dir, classe);
-
-    if (l->classe == classe){
-        qtd++;
-    }
-    return qtd;
 }
