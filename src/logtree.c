@@ -72,21 +72,21 @@ float log_media_por_classe(Log *l, int classe) {
 }
 
 int log_obter_soma_por_classe(Log *l, int classe) {
-    if (l == NULL || l->classe != classe) {
+    if (l == NULL) {
         return 0;
     }
 
-    return l->timer
+    return ((l->classe == classe) ? l->timer : 0)
          + log_obter_soma_por_classe(l->esq, classe) 
          + log_obter_soma_por_classe(l->dir, classe);
 }
 
 int log_obter_contagem_por_classe(Log *l, int classe) {
-    if (l == NULL || l->classe != classe) {
+    if (l == NULL) {
         return 0;
     }
 
-    return 1
+    return (l->classe == classe)
          + log_obter_contagem_por_classe(l->esq, classe)
          + log_obter_contagem_por_classe(l->dir, classe);
 }
