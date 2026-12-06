@@ -26,11 +26,11 @@ int valor_de(const char *classe) {
     return -1;
 }
 
-char *nome_de(int classe) {
+char const *nome_de(int classe) {
     /* retorna o nome da classe associado ao numero, segundo o mapeamento
        retorna -1 caso numero seja invalido */
     if (classe < 1 || classe > 5) {
-        return -1;
+        return "invalido";
     }
 
     return mapa[classe - 1];
@@ -77,7 +77,7 @@ void e_inicializar (Escalonador *escalonador, int caixas, int delta_t,
                                                        classe i esta em filas[i-1]  */
         }
     } else {
-        perror('ERRO NA INICIALIZACAO DO ESCALONADOR\n');
+        // perror('ERRO NA INICIALIZACAO DO ESCALONADOR\n');
     }
 }
 
@@ -195,7 +195,7 @@ int e_conf_por_arquivo (Escalonador *escalonador, char *nome_arq_conf) {
         return 0;
     }
 
-    if (fscanf(arq, "delta T = %d\n", &delta_t) != 1) {
+    if (fscanf(arq, "delta t = %d\n", &delta_t) != 1) {
         fclose(arq);
         return 0;
     }
@@ -219,13 +219,19 @@ int e_conf_por_arquivo (Escalonador *escalonador, char *nome_arq_conf) {
     e_inicializar(escalonador, n_caixas, delta_t, n_1, n_2, n_3, n_4, n_5);
 
     while (fscanf(arq, "%10s - conta %d - %d operacao(oes)", nome_classe, &conta, &qtde_op) == 3) {
-        classe = valor_de(nome_classe);
-        /* retorna erro se nome_classe nao for valido ou se ocorreu erro na insercao */
-        if (classe == -1 || !e_inserir_por_fila(escalonador, classe, conta, qtde_op)) {
-            fclose(arq);
-            return 0;
-        }
+    classe = valor_de(nome_classe);
+
+    if (classe == -1) {
+        fprintf(stderr, "classe invalida: '%s'\n", nome_classe);
+        fclose(arq);
+        return 0;
     }
+    if (!e_inserir_por_fila(escalonador, classe, conta, qtde_op)) {
+        fprintf(stderr, "falha ao inserir: classe=%d conta=%d op=%d\n", classe, conta, qtde_op);
+        fclose(arq);
+        return 0;
+    }
+}
 
     fclose(arq);
     return 1;
@@ -250,6 +256,7 @@ void e_rodar (Escalonador *escalonador, char *nome_arq_in, char *nome_arq_out) {
 
     /* inicializa o escalonador com as configs do input, retornando caso haja erro */
     if (!e_conf_por_arquivo(escalonador, nome_arq_in)) {
+        perror("ERRO AO LER ARQUIVO\n");
         return;
     }
 
@@ -269,9 +276,9 @@ void e_rodar (Escalonador *escalonador, char *nome_arq_in, char *nome_arq_out) {
     for (T = 0; e_consultar_qtde_clientes(escalonador) > 0; T++) {
 
         /* itera sobre os caixas, chamando clientes para os caixas livres*/
-        for (caixa; caixa < escalonador->caixas; caixa++) {
+        for (caixa = 0; caixa < escalonador->caixas; caixa++) {
             
-            if (escalonador->timer_caixa[caixa] <= 0) {
+            if (escalonador->timer_caixa[caixa] <= 0 && e_consultar_qtde_clientes(escalonador) > 0) {
                 cliente_por_caixa[caixa]++;
                 
                 num_classe = e_consultar_prox_fila(escalonador) + 1;
@@ -323,6 +330,9 @@ void e_rodar (Escalonador *escalonador, char *nome_arq_in, char *nome_arq_out) {
 
     for (num_classe = 1; num_classe < 6; num_classe++) {
         strcpy(nome_classe, nome_de(num_classe));
+        if(strcmp(nome_classe, "Leezu") == 0){
+            strcpy(nome_classe, "Comuns");
+        }
         qtde_clientes = log_obter_contagem_por_classe(escalonador->log, num_classe);
         t_medio = log_media_por_classe(escalonador->log, num_classe);
 
