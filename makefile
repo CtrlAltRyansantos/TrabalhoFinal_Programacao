@@ -8,6 +8,8 @@ OBJ = $(patsubst src/%.c, build/%.o, $(SRC))
 TARGET = bin/main.exe
 
 $(TARGET): $(OBJ)
+	mkdir -p bin
+	mkdir -p outputs
 	gcc $(CFLAGS) $(OBJ) -o $(TARGET)
 
 all: $(TARGET)
@@ -22,6 +24,10 @@ run: all
 	$(TARGET)
 
 clean:
-	rm -rf build bin
+	rm -rf build bin outputs
 
-.PHONY: all run clean
+test: $(TARGET)
+	bash teste_automatizado.sh
+
+
+.PHONY: all run clean test
