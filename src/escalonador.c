@@ -39,10 +39,7 @@ char const *nome_de(int classe) {
 void e_inicializar (Escalonador *escalonador, int caixas, int delta_t,
                     int n_1, int n_2, int n_3, int n_4, int n_5) {
                         
-    /* uso na main:
-       Escalonador escalonador;
-       e_inicializar(&escalonador);
-       */
+    /* inicializa o escalonador e seus atributos */
     int i;
     Log *log;
 
@@ -82,6 +79,7 @@ void e_inicializar (Escalonador *escalonador, int caixas, int delta_t,
 }
 
 int e_inserir_por_fila (Escalonador *escalonador, int classe, int num_conta, int qtde_operacoes) {
+    /* insere o cliente na fila da sua classe */
 
     if(classe > 5 || classe < 1 || escalonador == NULL){
         return 0;
@@ -92,6 +90,11 @@ int e_inserir_por_fila (Escalonador *escalonador, int classe, int num_conta, int
 
 
 int e_obter_prox_num_conta(Escalonador *escalonador) {
+    /* retorna o numero de conta do proximo cliente a ser atendido, 
+       retirando-o da fila
+       
+       retorna -1 caso a fila esteja vazia 
+    */
     int classe;
     
     if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
@@ -111,6 +114,11 @@ int e_obter_prox_num_conta(Escalonador *escalonador) {
 }
 
 int e_consultar_prox_num_conta (Escalonador *escalonador) {
+    /* retorna o numero de conta do proximo cliente a ser atendido, 
+       sem o retirar da fila
+       
+       retorna -1 caso a fila esteja vazia 
+    */
     int classe;
 
     if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
@@ -124,6 +132,10 @@ int e_consultar_prox_num_conta (Escalonador *escalonador) {
 }
 
 int e_consultar_prox_qtde_oper (Escalonador *escalonador) {
+    /* retorna a quantidade de operacoes do proximo cliente a ser atendido
+       
+       retorna -1 caso a fila esteja vazia
+    */
     int classe;
     if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
         return -1;
@@ -149,6 +161,10 @@ int e_consultar_prox_fila(Escalonador *escalonador) {
 }
 
 int e_consultar_qtde_clientes (Escalonador *escalonador){ 
+    /* retorna a quantidade total de clientes esperando para ser atendidos 
+    
+       retorna -1 caso a fila esteja vazia
+    */
     int i, quantidade = 0;
     if(escalonador == NULL){
         return -1;
@@ -162,6 +178,10 @@ int e_consultar_qtde_clientes (Escalonador *escalonador){
 }
 
 int e_consultar_tempo_prox_cliente (Escalonador *escalonador) {
+    /* retorna o tempo de atendimento do proximo cliente a ser atendido
+    
+       retorna -1 caso a fila esteja vazia
+    */
     int K;
 
     if(escalonador == NULL || e_consultar_qtde_clientes(escalonador) == 0){
@@ -174,6 +194,8 @@ int e_consultar_tempo_prox_cliente (Escalonador *escalonador) {
 }
 
 int e_conf_por_arquivo (Escalonador *escalonador, char *nome_arq_conf) {
+    /* le o arquivo de entrada (configuracao) e salva as configuracoes 
+       no escalonador */
     FILE *arq;
     int n_caixas, delta_t;
     int n_1, n_2, n_3, n_4, n_5;
@@ -238,6 +260,8 @@ int e_conf_por_arquivo (Escalonador *escalonador, char *nome_arq_conf) {
 }
 
 void e_rodar (Escalonador *escalonador, char *nome_arq_in, char *nome_arq_out) {
+    /* recebe o arquivo de entrada e roda a simulacao, escrevendo o resultado
+       no arquivo de saida*/
     FILE *output;
     int char_count;
     int T, T_restante, caixa;

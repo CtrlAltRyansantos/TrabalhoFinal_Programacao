@@ -9,6 +9,7 @@ void log_inicializar(Log **l) {
 }
 
 Log* _cria_no(int conta, int classe, int timer, int caixa, int tempo) {
+    /* cria e aloca um no da arvore (instancia do Log) */
     Log *no = malloc(sizeof(Log));
 
     if (no == NULL) {
@@ -28,6 +29,7 @@ Log* _cria_no(int conta, int classe, int timer, int caixa, int tempo) {
 }
 
 void log_registrar(Log **l, int conta, int classe, int timer, int caixa, int tempo) {
+    /* insere o no (Log) na logtree recursivamente usando 'conta' como chave */
     Log *novo;
 
     if (l == NULL) {
@@ -42,7 +44,7 @@ void log_registrar(Log **l, int conta, int classe, int timer, int caixa, int tem
     }
     
     if (conta < (*l)->conta) {
-        if (&(*l)->esq == NULL) {
+        if ((*l)->esq == NULL) {
             novo = _cria_no(conta, classe, timer, caixa, tempo);
             (*l)->esq = novo;
             return; 
@@ -61,6 +63,7 @@ void log_registrar(Log **l, int conta, int classe, int timer, int caixa, int tem
 }
 
 float log_media_por_classe(Log *l, int classe) {
+    /* retorna o tempo medio de espera dos clientes da classe 'classe' */
     int soma, qtde;
 
     if (l == NULL) return 0.0;
@@ -72,6 +75,7 @@ float log_media_por_classe(Log *l, int classe) {
 }
 
 int log_obter_soma_por_classe(Log *l, int classe) {
+    /* retorna o tempo total de espera dos clientes da classe 'classe */
     if (l == NULL) {
         return 0;
     }
@@ -82,6 +86,7 @@ int log_obter_soma_por_classe(Log *l, int classe) {
 }
 
 int log_obter_contagem_por_classe(Log *l, int classe) {
+    /* retorna o numero de clientes da classe 'classe' */
     if (l == NULL) {
         return 0;
     }
