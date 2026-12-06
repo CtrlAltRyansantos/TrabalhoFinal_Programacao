@@ -4,21 +4,21 @@
 
 
 Fila* f_inicializar (void){
+    /* "instancia" e retorna um ponteiro para fila*/
     Fila *fila;
     fila = (Fila *)(malloc(sizeof(Fila)));
     
     if( fila != NULL){
         fila->head = NULL;
         fila->tail = NULL;
-        fila->tamanho = 0;
+        fila->tamanho = 0; 
     }
 
     return fila;
 }
 
-
-
 No_Fila* cria_no(int chave, int valor){
+    /* funcao auxiliar para criacao de nos do tipo fila */
     No_Fila *no;
     no = (No_Fila *)(malloc(sizeof(No_Fila)));
 
@@ -32,6 +32,7 @@ No_Fila* cria_no(int chave, int valor){
 
 
 int checa_unicidade(No_Fila *no, int key) { 
+    /* funcao auxiliar para manter a unicidade de indice */
     if (no == NULL) {
         return 1; /* chegou ao final sem encontrar a chave */
     }
@@ -43,6 +44,7 @@ int checa_unicidade(No_Fila *no, int key) {
 
 
 int f_inserir (Fila *fila, int chave, int valor){
+    /* insere no fim da fila, ou em primeiro/ultimo em caso de fila vazia */
     No_Fila *no;
     no = cria_no(chave, valor);
 
@@ -62,12 +64,13 @@ int f_inserir (Fila *fila, int chave, int valor){
         fila->tail->proximo = no;
         fila->tail = no;
     }
-    fila->tamanho++;
+    fila->tamanho++; 
     return 1;
 }
     
 
 int f_obter_proxima_chave (Fila *fila){
+     /* retorna a proxima chave (numero da conta) a ser chamada REMOVE o elemento da fila */
     No_Fila *aux;
     int chave;
 
@@ -90,16 +93,18 @@ int f_obter_proxima_chave (Fila *fila){
 
 
 int f_consultar_proxima_chave (Fila *fila){
-    if(fila != NULL){
+    /* retorna a proxima chave (numero da conta) a ser chamada SEM REMOVER o elemento */
+    if(fila != NULL && fila->head != NULL){
         return fila->head->chave;
     }   
     else{
-        return -1;
+        return -1; /* retorna -1 caso a fila esteja vazia ou nao exista */
     }
 }
 
 int f_consultar_proximo_valor (Fila *fila){
-    if(fila != NULL){
+    /* retorna o proximo valor (qtd de operacoes) a ser chamada SEM REMOVER */
+    if(fila != NULL && fila->head != NULL){
         return fila->head->valor;
     }   
     else{
@@ -108,6 +113,7 @@ int f_consultar_proximo_valor (Fila *fila){
 }
 
 int f_num_elementos (Fila *fila){
+    /* retorna a quantidade de nos presentes na fila */
     if(fila != NULL){
         return fila->tamanho;
     }   
@@ -117,6 +123,7 @@ int f_num_elementos (Fila *fila){
 }
 
 int f_consultar_chave_por_posicao (Fila *fila, int posicao){
+    /* retorna a chave (numero da conta) na n-esima posicao da fila */
     No_Fila *atual;
     int i;
 
@@ -133,6 +140,7 @@ int f_consultar_chave_por_posicao (Fila *fila, int posicao){
 }
 
 int f_consultar_valor_por_posicao (Fila *fila, int posicao){
+    /* retorna o valor (qtd de operacoes) na n-esima posicao  da fila*/
     No_Fila *atual;
     int i;
 
